@@ -1,0 +1,18 @@
+#define SENSOR_PIN A0
+int sensorValue = 0;
+int bpm = 0;
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(SENSOR_PIN, INPUT);
+}
+
+void loop() {
+  sensorValue = analogRead(SENSOR_PIN);
+
+   if (sensorValue > 550) {
+    bpm++;
+    Serial.print("Heartbeat detected! BPM: ");
+    Serial.println(bpm);
+    delay(1000);   }
+}
